@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CME Etiquetas — Elgin L42 Pro Full</title>
+  <style>
+    /* ===================================================================== */
+    /* DESIGN TOKENS E RESET (100% OFFLINE / SEM DEPENDÊNCIAS EXTERNAS)       */
+    /* ===================================================================== */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #0f172a;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --brand: #0d9488;
+      --brand-hover: #0f766e;
+      --brand-soft: #f0fdfa;
+      --brand-border: #99f6e4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #78350f;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ===================================================================== */
+    /* CABEÇALHO E NAVEGAÇÃO                                                 */
+    /* ===================================================================== */
+    .app-header {
+      background: var(--bg-header);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      color: #ccfbf1;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .tab-count {
+      background: rgba(15, 23, 42, 0.35);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* ===================================================================== */
+    /* CONTAINER E LAYOUT PRINCIPAL                                          */
+    /* ===================================================================== */
+    .main-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .card + .card {
+      margin-top: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ===================================================================== */
+    /* FORMULÁRIOS E BOTÕES                                                  */
+    /* ===================================================================== */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+      .form-row.cols-material { grid-template-columns: 1fr 110px; }
+      .form-row.cols-3 { grid-template-columns: 1fr 90px 1fr; }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .field-label .req {
+      color: var(--danger);
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .input-center {
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .date-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+    }
+
+    .chip-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .segmented label {
+      display: block;
+      cursor: pointer;
+    }
+
+    .segmented input {
+      display: none;
+    }
+
+    .segmented span {
+      display: block;
+      text-align: center;
+      padding: 7px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      transition: all 0.15s;
+    }
+
+    .segmented input:checked + span {
+      background: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: #334155;
+      padding: 6px 0;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .stepper button {
+      width: 38px;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .stepper button:first-child {
+      border-radius: 8px 0 0 8px;
+      border-right: none;
+    }
+
+    .stepper button:last-child {
+      border-radius: 0 8px 8px 0;
+      border-left: none;
+    }
+
+    .stepper input {
+      border-radius: 0;
+      text-align: center;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.08s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-dark {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: #0f172a;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-ghost:hover {
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--danger-soft);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .actions-row .btn-primary {
+      flex: 1 1 180px;
+    }
+
+    /* Autocomplete de Caixas */
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      max-height: 240px;
+      overflow-y: auto;
+      z-index: 25;
+      display: none;
+    }
+
+    .search-dropdown.open {
+      display: block;
+    }
+
+    .search-item {
+      width: 100%;
+      border: none;
+      background: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .search-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-item:hover {
+      background: var(--brand-soft);
+    }
+
+    .search-item-title {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .search-item-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      border: 1px solid var(--brand-border);
+      white-space: nowrap;
+    }
+
+    /* ===================================================================== */
+    /* PRÉ-VISUALIZAÇÃO E LAYOUT FIEL DA ETIQUETA TÉRMICA (ELGIN L42 PRO)    */
+    /* ===================================================================== */
+    .thermal-liner {
+      background: #e2e8f0;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 12px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+      min-height: 220px;
+    }
+
+    .cme-label {
+      background: #ffffff;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      overflow: hidden;
+      line-height: 1.15;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .thermal-liner .cme-label {
+      border-radius: 4px;
+      border: 1px dashed #94a3b8;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      flex-shrink: 0;
+    }
+
+    .lbl-row {
+      display: flex;
+      align-items: baseline;
+      width: 100%;
+      gap: 4px;
+    }
+
+    .lbl-key {
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lbl-line {
+      flex: 1 1 0%;
+      min-width: 12px;
+      border-bottom: 1.5px solid #000000;
+      padding: 0 3px 1px 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-height: 1.15em;
+    }
+
+    .lbl-line-bold {
+      font-weight: 700;
+    }
+
+    .lbl-line-center {
+      text-align: center;
+    }
+
+    .lbl-line-qty {
+      flex: 0 0 34px;
+      min-width: 28px;
+      border-bottom: 1.5px solid #000000;
+      padding: 0 2px 1px 2px;
+      text-align: center;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      min-height: 1.15em;
+    }
+
+    .lbl-line-auto {
+      flex: 0 0 28px;
+      min-width: 24px;
+      border-bottom: 1.5px solid #000000;
+      padding: 0 2px 1px 2px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      min-height: 1.15em;
+    }
+
+    .lbl-temp-group {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .preview-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* ===================================================================== */
+    /* FILA DE IMPRESSÃO E TABELAS                                           */
+    /* ===================================================================== */
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+    }
+
+    .queue-empty {
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: var(--bg-subtle);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      font-size: 12px;
+    }
+
+    .queue-item-info {
+      min-width: 0;
+    }
+
+    .queue-item-name {
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .queue-item-sub {
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: #475569;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    .staff-list {
+      list-style: none;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+
+    .staff-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+    }
+
+    .staff-item:last-child {
+      border-bottom: none;
+    }
+
+    .tips-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 13px;
+    }
+
+    .tips-box h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .tips-box ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* ===================================================================== */
+    /* MODAIS E TOASTS                                                       */
+    /* ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+
+    .modal-box.open {
+      display: block;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      border-left: 4px solid var(--brand);
+    }
+
+    .toast.error {
+      background: #991b1b;
+      border-left-color: #fca5a5;
+    }
+
+    /* ===================================================================== */
+    /* ÁREA DE IMPRESSÃO TÉRMICA REAL (@media print)                         */
+    /* ===================================================================== */
+    #print-area {
+      display: none;
+    }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: auto !important;
+        height: auto !important;
+      }
+
+      #app-shell,
+      #modal-backdrop,
+      #toast-container {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .print-page {
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .print-page .cme-label {
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+  <style id="dynamic-print-style"></style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- Cabeçalho -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-box">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-title">CME Etiquetas</span>
+              <span class="brand-badge">Elgin L42 Pro Full</span>
+            </div>
+            <div class="brand-sub">Impressão Térmica 203 DPI • 100% Offline</div>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Abas do sistema">
+          <button type="button" class="tab-btn active" data-tab="gerar">Gerar Etiquetas</button>
+          <button type="button" class="tab-btn" data-tab="caixas">
+            Caixas Cadastradas <span class="tab-count" id="badge-boxes-count">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="config">Colaboradores &amp; Config</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-container">
+
+      <!-- ================================================================= -->
+      <!-- ABA 1: GERAR ETIQUETAS                                            -->
+      <!-- ================================================================= -->
+      <section id="tab-gerar" class="tab-panel active">
+        <div class="grid-2">
+
+          <!-- Coluna Esquerda: Formulário -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Dados da Etiqueta</h2>
+                <p class="card-subtitle">Busque uma caixa cadastrada ou preencha os campos manualmente.</p>
+              </div>
+              <button type="button" id="btn-reset-form" class="btn btn-ghost">Limpar</button>
+            </div>
+
+            <div class="form-stack">
+              <!-- Busca rápida de caixa -->
+              <div class="search-wrap">
+                <label class="field-label" for="box-search-input">Buscar Caixa Cadastrada</label>
+                <div class="input-group">
+                  <input type="text" id="box-search-input" class="input" autocomplete="off" placeholder="Clique ou digite o nome da caixa..." />
+                  <button type="button" id="btn-clear-search" class="btn btn-outline btn-sm" style="display:none;">Limpar</button>
+                </div>
+                <div id="box-search-dropdown" class="search-dropdown"></div>
+              </div>
+
+              <!-- Material e Qtd (peças da caixa) -->
+              <div class="form-row cols-material">
+                <div>
+                  <label class="field-label" for="input-material">Material <span class="req">*</span></label>
+                  <input type="text" id="input-material" class="input" placeholder="Ex: Caixa Pequena Cirurgia" />
+                </div>
+                <div>
+                  <label class="field-label" for="input-box-qty">Qtd. (Etiqueta)</label>
+                  <input type="text" id="input-box-qty" class="input input-center" inputmode="numeric" placeholder="Ex: 18" />
+                </div>
+              </div>
+
+              <!-- Datas no padrão brasileiro DD/MM/AAAA -->
+              <div class="date-box">
+                <div class="form-row cols-2">
+                  <div>
+                    <label class="field-label" for="input-date">Data (DD/MM/AAAA)</label>
+                    <div class="input-group">
+                      <input type="text" id="input-date" class="input input-center" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" />
+                      <button type="button" id="btn-date-today" class="btn btn-primary btn-sm">Hoje</button>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="input-expiry">Vencimento (DD/MM/AAAA)</label>
+                    <input type="text" id="input-expiry" class="input input-center" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" />
+                  </div>
+                </div>
+                <div class="chip-row">
+                  <span style="font-size:12px; color:#64748b; font-weight:600;">Validade rápida:</span>
+                  <button type="button" class="chip-btn validity-btn" data-days="7">+7d</button>
+                  <button type="button" class="chip-btn validity-btn" data-days="15">+15d</button>
+                  <button type="button" class="chip-btn validity-btn" data-days="30">+30d</button>
+                  <button type="button" class="chip-btn validity-btn" data-days="90">+90d</button>
+                </div>
+              </div>
+
+              <!-- Lote, Autoclave e Temperatura -->
+              <div class="form-row cols-3">
+                <div>
+                  <label class="field-label" for="input-lot">Lote</label>
+                  <input type="text" id="input-lot" class="input" placeholder="Ex: 042" />
+                </div>
+                <div>
+                  <label class="field-label" for="input-autoclave">Autoclave (A)</label>
+                  <input type="text" id="input-autoclave" class="input input-center" placeholder="Ex: 1" />
+                </div>
+                <div>
+                  <span class="field-label">Temperatura</span>
+                  <div class="segmented">
+                    <label>
+                      <input type="radio" name="temp" value="134" checked />
+                      <span>134°C</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="temp" value="121" />
+                      <span>121°C</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Colaborador -->
+              <div class="form-row cols-2">
+                <div>
+                  <label class="field-label" for="select-staff">Colaborador</label>
+                  <select id="select-staff" class="select">
+                    <option value="">-- Selecione --</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="input-staff">Nome na Etiqueta</label>
+                  <input type="text" id="input-staff" class="input" placeholder="Digite ou selecione" />
+                </div>
+              </div>
+
+              <!-- Cópias e Teste de função -->
+              <div class="form-row cols-2" style="align-items:end;">
+                <div>
+                  <label class="field-label" for="input-copies">Cópias p/ Imprimir</label>
+                  <div class="stepper">
+                    <button type="button" id="btn-copies-minus" aria-label="Diminuir cópias">-</button>
+                    <input type="number" id="input-copies" class="input" min="1" max="200" value="1" />
+                    <button type="button" id="btn-copies-plus" aria-label="Aumentar cópias">+</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="check-row">
+                    <input type="checkbox" id="check-func-test" />
+                    <span>Teste de função <strong>(X)</strong></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Botões de ação -->
+              <div class="actions-row">
+                <button type="button" id="btn-print-now" class="btn btn-primary">
+                  Imprimir Agora (<span id="btn-print-copies">1</span>)
+                </button>
+                <button type="button" id="btn-add-queue" class="btn btn-dark">
+                  + Adicionar à Fila
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Preview + Fila -->
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Pré-visualização em Tempo Real</h2>
+                  <p class="card-subtitle" id="preview-dims-text">Elgin L42 Pro • 100 × 50 mm</p>
+                </div>
+                <span class="pill">Escala 1:1</span>
+              </div>
+
+              <div class="chip-row" style="margin-bottom: 14px;">
+                <button type="button" class="chip-btn quick-size-btn" data-w="100" data-h="50">100×50</button>
+                <button type="button" class="chip-btn quick-size-btn" data-w="100" data-h="40">100×40</button>
+                <button type="button" class="chip-btn quick-size-btn" data-w="100" data-h="60">100×60</button>
+                <button type="button" class="chip-btn quick-size-btn" data-w="80" data-h="50">80×50</button>
+                <button type="button" class="chip-btn quick-size-btn" data-w="100" data-h="70">100×70</button>
+              </div>
+
+              <div class="thermal-liner">
+                <div id="label-preview-wrapper"></div>
+              </div>
+              <p class="preview-note">A borda tracejada simula o corte da bobina térmica. Na impressão sai somente o conteúdo em preto puro (#000).</p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <h2 class="card-title">Fila de Impressão</h2>
+                  <span class="pill" id="queue-total-badge">0 etiquetas</span>
+                </div>
+                <button type="button" id="btn-clear-queue" class="btn btn-danger-ghost" style="display:none;">Limpar Fila</button>
+              </div>
+
+              <div id="queue-list" class="queue-list"></div>
+
+              <button type="button" id="btn-print-queue" class="btn btn-primary" style="width:100%;" disabled>
+                Imprimir Fila
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- ABA 2: CAIXAS CADASTRADAS                                         -->
+      <!-- ================================================================= -->
+      <section id="tab-caixas" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Caixas Cadastradas</h2>
+              <p class="card-subtitle">Cadastre as caixas da CME para preenchimento automático de quantidade, validade e ciclo.</p>
+            </div>
+            <button type="button" id="btn-new-box" class="btn btn-primary btn-sm">+ Nova Caixa</button>
+          </div>
+
+          <div style="margin-bottom: 14px; max-width: 360px;">
+            <input type="text" id="filter-boxes-input" class="input" placeholder="Filtrar caixa pelo nome..." />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Material / Caixa</th>
+                  <th class="text-center">Qtd. Peças</th>
+                  <th class="text-center">Validade</th>
+                  <th class="text-center">Temperatura</th>
+                  <th class="text-center">Teste Função</th>
+                  <th class="text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="boxes-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- ABA 3: COLABORADORES & CONFIG                                     -->
+      <!-- ================================================================= -->
+      <section id="tab-config" class="tab-panel">
+        <div class="grid-2">
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Dimensões da Etiqueta (Elgin L42 Pro)</h2>
+                  <p class="card-subtitle">Largura de 20 a 108 mm e Altura de 20 a 100 mm.</p>
+                </div>
+              </div>
+
+              <div class="form-stack">
+                <div class="form-row cols-2">
+                  <div>
+                    <label class="field-label" for="cfg-width">Largura (mm)</label>
+                    <input type="number" id="cfg-width" class="input input-center" min="20" max="108" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="cfg-height">Altura (mm)</label>
+                    <input type="number" id="cfg-height" class="input input-center" min="20" max="100" />
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label">Tamanhos Rápidos</span>
+                  <div class="chip-row">
+                    <button type="button" class="chip-btn cfg-size-btn" data-w="100" data-h="50">100×50 mm</button>
+                    <button type="button" class="chip-btn cfg-size-btn" data-w="100" data-h="40">100×40 mm</button>
+                    <button type="button" class="chip-btn cfg-size-btn" data-w="100" data-h="60">100×60 mm</button>
+                    <button type="button" class="chip-btn cfg-size-btn" data-w="80" data-h="50">80×50 mm</button>
+                    <button type="button" class="chip-btn cfg-size-btn" data-w="100" data-h="70">100×70 mm</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tips-box" style="margin-top: 20px;">
+              <h3>Dicas de Impressão — Elgin L42 Pro Full (Windows / Chrome)</h3>
+              <ol>
+                <li>No Windows, em <strong>Preferências de Impressão</strong> da Elgin L42 Pro, configure o tamanho do papel igual ao da sua bobina (ex: <strong>100 × 50 mm</strong>).</li>
+                <li>Na janela de impressão do navegador, abra <strong>Mais definições</strong>.</li>
+                <li>Defina <strong>Margens: Nenhuma</strong>.</li>
+                <li>Deixe <strong>Cabeçalhos e rodapés: Desmarcado</strong>.</li>
+                <li>Mantenha <strong>Escala: Padrão (100%)</strong>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Colaboradores</h2>
+                  <p class="card-subtitle">O último colaborador selecionado fica memorizado automaticamente.</p>
+                </div>
+              </div>
+
+              <form id="form-add-staff" class="input-group">
+                <input type="text" id="input-new-staff" class="input" placeholder="Nome do colaborador..." />
+                <button type="submit" class="btn btn-dark btn-sm">Adicionar</button>
+              </form>
+
+              <ul id="staff-list" class="staff-list"></ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Backup e Restauração</h2>
+                  <p class="card-subtitle">Salve ou transfira seus cadastros de caixas e colaboradores para outro PC.</p>
+                </div>
+              </div>
+
+              <div class="actions-row" style="border-top:none; padding-top:0;">
+                <button type="button" id="btn-export-json" class="btn btn-primary" style="flex:1;">Exportar Backup (.json)</button>
+                <label class="btn btn-outline" style="flex:1; cursor:pointer;">
+                  Importar Backup (.json)
+                  <input type="file" id="input-import-json" accept=".json,application/json" style="display:none;" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAIS                                                                -->
+  <!-- ===================================================================== -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <!-- Modal Cadastro/Edição de Caixa -->
+    <div id="modal-box" class="modal-box">
+      <div class="card-header" style="margin-bottom:12px;">
+        <h3 id="modal-box-title" class="card-title">Nova Caixa</h3>
+        <button type="button" class="btn btn-ghost modal-close">Fechar</button>
+      </div>
+
+      <form id="form-box" class="form-stack">
+        <input type="hidden" id="box-edit-id" />
+        <div>
+          <label class="field-label" for="box-name">Material / Nome da Caixa <span class="req">*</span></label>
+          <input type="text" id="box-name" class="input" required placeholder="Ex: Caixa Pequena Cirurgia" />
+        </div>
+        <div class="form-row cols-2">
+          <div>
+            <label class="field-label" for="box-qty">Qtd. de Peças <span class="req">*</span></label>
+            <input type="number" id="box-qty" class="input input-center" min="1" max="999" value="1" required />
+          </div>
+          <div>
+            <label class="field-label" for="box-days">Validade (dias) <span class="req">*</span></label>
+            <input type="number" id="box-days" class="input input-center" min="1" max="3650" value="30" required />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="box-temp">Temperatura Padrão</label>
+          <select id="box-temp" class="select">
+            <option value="134">134°C</option>
+            <option value="121">121°C</option>
+          </select>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="box-func-test" />
+          <span>Marcar "Teste de função (X)" por padrão</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal-confirm" class="modal-box">
+      <h3 id="confirm-title" class="card-title" style="margin-bottom:8px;">Confirmar</h3>
+      <p id="confirm-message" style="font-size:14px; color:#475569;"></p>
+      <div class="modal-footer">
+        <button type="button" id="confirm-cancel" class="btn btn-outline">Cancelar</button>
+        <button type="button" id="confirm-ok" class="btn" style="background:#dc2626; color:#fff;">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificações Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Área de Impressão Térmica -->
+  <div id="print-area" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =================================================================== */
+      /* STORAGE SEGURO (TRY/CATCH + FALLBACK EM MEMÓRIA)                    */
+      /* =================================================================== */
+      var memoryStorage = {};
+
+      function safeGetStorage(key) {
+        try {
+          var val = window.localStorage.getItem(key);
+          return val !== null ? val : (memoryStorage[key] || null);
+        } catch (e) {
+          return memoryStorage[key] || null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        memoryStorage[key] = value;
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          /* Fallback em memória já preenchido */
+        }
+      }
+
+      var KEYS = {
+        BOXES: 'cme_etiquetas_boxes_v4',
+        STAFF: 'cme_etiquetas_staff_v4',
+        SETTINGS: 'cme_etiquetas_settings_v4',
+        LAST_STAFF: 'cme_etiquetas_last_staff_v4'
+      };
+
+      var DEFAULT_BOXES = [
+        { id: 'box-1', name: 'Caixa Pequena Cirurgia', qty: 18, validityDays: 30, temp: '134', funcTest: true },
+        { id: 'box-2', name: 'Caixa Cesárea', qty: 32, validityDays: 30, temp: '134', funcTest: true },
+        { id: 'box-3', name: 'Caixa Laparotomia', qty: 45, validityDays: 30, temp: '134', funcTest: true },
+        { id: 'box-4', name: 'Bandeja de Curativo', qty: 6, validityDays: 15, temp: '134', funcTest: false }
+      ];
+
+      var DEFAULT_STAFF = [
+        'Enf. Ana Paula',
+        'Téc. Carlos Eduardo'
+      ];
+
+      var DEFAULT_SETTINGS = {
+        widthMm: 100,
+        heightMm: 50
+      };
+
+      var state = {
+        boxes: [],
+        staff: [],
+        settings: { widthMm: 100, heightMm: 50 },
+        queue: [],
+        currentValidityDays: 30,
+        confirmCallback: null
+      };
+
+      /* =================================================================== */
+      /* UTILITÁRIOS DE DATA BRASILEIRA (DD/MM/AAAA)                         */
+      /* =================================================================== */
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function formatDateObjBR(dt) {
+        return pad2(dt.getDate()) + '/' + pad2(dt.getMonth() + 1) + '/' + dt.getFullYear();
+      }
+
+      function getTodayBR() {
+        return formatDateObjBR(new Date());
+      }
+
+      function parseBRDate(str) {
+        if (!str || typeof str !== 'string') return null;
+        var m = str.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if (!m) return null;
+        var day = parseInt(m[1], 10);
+        var month = parseInt(m[2], 10);
+        var year = parseInt(m[3], 10);
+        if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1900 || year > 2100) return null;
+        var dt = new Date(year, month - 1, day);
+        if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) return null;
+        return dt;
+      }
+
+      function addDaysToBR(brStr, days) {
+        var base = parseBRDate(brStr);
+        if (!base) base = new Date();
+        var numDays = parseInt(days, 10);
+        if (isNaN(numDays)) numDays = 0;
+        var result = new Date(base.getFullYear(), base.getMonth(), base.getDate() + numDays);
+        return formatDateObjBR(result);
+      }
+
+      function maskDateBR(value) {
+        var digits = String(value || '').replace(/\D/g, '').slice(0, 8);
+        if (digits.length <= 2) return digits;
+        if (digits.length <= 4) return digits.slice(0, 2) + '/' + digits.slice(2);
+        return digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4);
+      }
+
+      function escapeHtml(str) {
+        return String(str === undefined || str === null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function clamp(val, min, max, fallback) {
+        var n = parseInt(val, 10);
+        if (isNaN(n)) return fallback;
+        return Math.max(min, Math.min(max, n));
+      }
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      /* =================================================================== */
+      /* PERSISTÊNCIA E NOTIFICAÇÕES                                         */
+      /* =================================================================== */
+      function loadState() {
+        try {
+          var rawBoxes = safeGetStorage(KEYS.BOXES);
+          state.boxes = rawBoxes ? JSON.parse(rawBoxes) : DEFAULT_BOXES.slice();
+          if (!Array.isArray(state.boxes)) state.boxes = DEFAULT_BOXES.slice();
+        } catch (e) {
+          state.boxes = DEFAULT_BOXES.slice();
+        }
+
+        try {
+          var rawStaff = safeGetStorage(KEYS.STAFF);
+          state.staff = rawStaff ? JSON.parse(rawStaff) : DEFAULT_STAFF.slice();
+          if (!Array.isArray(state.staff)) state.staff = DEFAULT_STAFF.slice();
+        } catch (e) {
+          state.staff = DEFAULT_STAFF.slice();
+        }
+
+        try {
+          var rawCfg = safeGetStorage(KEYS.SETTINGS);
+          var parsed = rawCfg ? JSON.parse(rawCfg) : {};
+          state.settings = {
+            widthMm: clamp(parsed.widthMm, 20, 108, DEFAULT_SETTINGS.widthMm),
+            heightMm: clamp(parsed.heightMm, 20, 100, DEFAULT_SETTINGS.heightMm)
+          };
+        } catch (e) {
+          state.settings = { widthMm: 100, heightMm: 50 };
+        }
+      }
+
+      function saveBoxes() {
+        safeSetStorage(KEYS.BOXES, JSON.stringify(state.boxes));
+      }
+
+      function saveStaff() {
+        safeSetStorage(KEYS.STAFF, JSON.stringify(state.staff));
+      }
+
+      function saveSettings() {
+        safeSetStorage(KEYS.SETTINGS, JSON.stringify(state.settings));
+      }
+
+      function showToast(msg, isError) {
+        var container = byId('toast-container');
+        if (!container) return;
+        var el = document.createElement('div');
+        el.className = 'toast' + (isError ? ' error' : '');
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 2800);
+      }
+
+      /* =================================================================== */
+      /* MODAIS                                                              */
+      /* =================================================================== */
+      function closeModals() {
+        byId('modal-backdrop').classList.remove('open');
+        byId('modal-box').classList.remove('open');
+        byId('modal-confirm').classList.remove('open');
+        state.confirmCallback = null;
+      }
+
+      function openConfirm(title, message, onOk) {
+        state.confirmCallback = onOk;
+        byId('confirm-title').textContent = title;
+        byId('confirm-message').textContent = message;
+        byId('modal-box').classList.remove('open');
+        byId('modal-confirm').classList.add('open');
+        byId('modal-backdrop').classList.add('open');
+      }
+
+      function openBoxModal(editId) {
+        var box = null;
+        if (editId) {
+          for (var i = 0; i < state.boxes.length; i++) {
+            if (state.boxes[i].id === editId) {
+              box = state.boxes[i];
+              break;
+            }
+          }
+        }
+
+        byId('modal-box-title').textContent = box ? 'Editar Caixa' : 'Nova Caixa';
+        byId('box-edit-id').value = box ? box.id : '';
+        byId('box-name').value = box ? box.name : '';
+        byId('box-qty').value = box ? box.qty : 1;
+        byId('box-days').value = box ? box.validityDays : 30;
+        byId('box-temp').value = box ? box.temp : '134';
+        byId('box-func-test').checked = box ? Boolean(box.funcTest) : false;
+
+        byId('modal-confirm').classList.remove('open');
+        byId('modal-box').classList.add('open');
+        byId('modal-backdrop').classList.add('open');
+        byId('box-name').focus();
+      }
+
+      /* =================================================================== */
+      /* RENDERIZAÇÃO DA ETIQUETA (5 LINHAS COM FLEXBOX DE PONTA A PONTA)    */
+      /* =================================================================== */
+      function computeFontPt(heightMm) {
+        var pt = (heightMm / 50) * 9.5;
+        if (pt < 6.5) pt = 6.5;
+        if (pt > 14) pt = 14;
+        return pt.toFixed(1);
+      }
+
+      function buildLabelHTML(data) {
+        var w = state.settings.widthMm;
+        var h = state.settings.heightMm;
+        var fontPt = computeFontPt(h);
+        var padMm = h < 35 ? 2 : 3;
+
+        var material = escapeHtml((data.material || '').trim());
+        var boxQty = escapeHtml((data.boxQty || '').trim());
+        var dateStr = escapeHtml((data.date || '').trim());
+        var expiryStr = escapeHtml((data.expiry || '').trim());
+        var lotStr = escapeHtml((data.lot || '').trim());
+        var autoStr = escapeHtml((data.autoclave || '').trim());
+        var staffStr = escapeHtml((data.staff || '').trim());
+
+        var m134 = data.temp === '134' ? 'X' : '&nbsp;';
+        var m121 = data.temp === '121' ? 'X' : '&nbsp;';
+        var mFunc = data.funcTest ? 'X' : '&nbsp;';
+
+        return (
+          '<div class="cme-label" style="width:' + w + 'mm; height:' + h + 'mm; padding:' + padMm + 'mm; font-size:' + fontPt + 'pt;">' +
+            '<div class="lbl-row">' +
+              '<span class="lbl-key">Material:</span>' +
+              '<span class="lbl-line lbl-line-bold">' + (material || '&nbsp;') + '</span>' +
+              '<span class="lbl-key" style="margin-left:4px;">Qtd:</span>' +
+              '<span class="lbl-line-qty">' + (boxQty || '&nbsp;') + '</span>' +
+            '</div>' +
+            '<div class="lbl-row">' +
+              '<span class="lbl-key">Data:</span>' +
+              '<span class="lbl-line lbl-line-center">' + (dateStr || '&nbsp;') + '</span>' +
+              '<span class="lbl-key" style="margin-left:6px;">Venc:</span>' +
+              '<span class="lbl-line lbl-line-center">' + (expiryStr || '&nbsp;') + '</span>' +
+            '</div>' +
+            '<div class="lbl-row">' +
+              '<span class="lbl-key">Lote:</span>' +
+              '<span class="lbl-line lbl-line-center">' + (lotStr || '&nbsp;') + '</span>' +
+              '<span class="lbl-key" style="margin-left:4px;">A:</span>' +
+              '<span class="lbl-line-auto">' + (autoStr || '&nbsp;') + '</span>' +
+              '<span class="lbl-temp-group">134°C (' + m134 + ') &nbsp;121°C (' + m121 + ')</span>' +
+            '</div>' +
+            '<div class="lbl-row">' +
+              '<span class="lbl-key">Teste de função (' + mFunc + ')</span>' +
+            '</div>' +
+            '<div class="lbl-row">' +
+              '<span class="lbl-key">Nome:</span>' +
+              '<span class="lbl-line">' + (staffStr || '&nbsp;') + '</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function getFormData() {
+        var tempChecked = document.querySelector('input[name="temp"]:checked');
+        var copies = clamp(byId('input-copies').value, 1, 200, 1);
+        return {
+          material: byId('input-material').value,
+          boxQty: byId('input-box-qty').value,
+          date: byId('input-date').value,
+          expiry: byId('input-expiry').value,
+          lot: byId('input-lot').value,
+          autoclave: byId('input-autoclave').value,
+          temp: tempChecked ? tempChecked.value : '134',
+          funcTest: byId('check-func-test').checked,
+          staff: byId('input-staff').value,
+          copies: copies
+        };
+      }
+
+      function updateSizeButtons() {
+        var btns = document.querySelectorAll('.quick-size-btn');
+        for (var i = 0; i < btns.length; i++) {
+          var bw = parseInt(btns[i].getAttribute('data-w'), 10);
+          var bh = parseInt(btns[i].getAttribute('data-h'), 10);
+          if (bw === state.settings.widthMm && bh === state.settings.heightMm) {
+            btns[i].classList.add('active');
+          } else {
+            btns[i].classList.remove('active');
+          }
+        }
+      }
+
+      function updatePreview() {
+        var data = getFormData();
+        byId('preview-dims-text').textContent = 'Elgin L42 Pro • ' + state.settings.widthMm + ' × ' + state.settings.heightMm + ' mm';
+        byId('btn-print-copies').textContent = data.copies;
+        byId('label-preview-wrapper').innerHTML = buildLabelHTML(data);
+        updateSizeButtons();
+      }
+
+      /* =================================================================== */
+      /* IMPRESSÃO TÉRMICA REAL                                              */
+      /* =================================================================== */
+      function executePrint(items) {
+        if (!items || items.length === 0) {
+          showToast('Nenhuma etiqueta para imprimir.', true);
+          return;
+        }
+
+        var w = state.settings.widthMm;
+        var h = state.settings.heightMm;
+        byId('dynamic-print-style').textContent = '@page { size: ' + w + 'mm ' + h + 'mm; margin: 0; }';
+
+        var html = '';
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          var total = clamp(item.copies, 1, 200, 1);
+          for (var c = 0; c < total; c++) {
+            html += '<div class="print-page">' + buildLabelHTML(item) + '</div>';
+          }
+        }
+
+        byId('print-area').innerHTML = html;
+        setTimeout(function () {
+          window.print();
+        }, 60);
+      }
+
+      /* =================================================================== */
+      /* FILA DE IMPRESSÃO                                                   */
+      /* =================================================================== */
+      function renderQueue() {
+        var listEl = byId('queue-list');
+        var badgeEl = byId('queue-total-badge');
+        var btnPrint = byId('btn-print-queue');
+        var btnClear = byId('btn-clear-queue');
+
+        var total = 0;
+        for (var i = 0; i < state.queue.length; i++) {
+          total += state.queue[i].copies;
+        }
+
+        badgeEl.textContent = total + (total === 1 ? ' etiqueta' : ' etiquetas');
+
+        if (state.queue.length === 0) {
+          listEl.innerHTML = '<div class="queue-empty">Fila vazia. Clique em <strong>+ Adicionar à Fila</strong> para imprimir várias caixas de uma vez.</div>';
+          btnPrint.disabled = true;
+          btnClear.style.display = 'none';
+          return;
+        }
+
+        btnPrint.disabled = false;
+        btnClear.style.display = 'inline-flex';
+
+        var html = '';
+        for (var j = 0; j < state.queue.length; j++) {
+          var it = state.queue[j];
+          html +=
+            '<div class="queue-item">' +
+              '<div class="queue-item-info">' +
+                '<div class="queue-item-name">' + escapeHtml(it.material || 'Sem nome') + '</div>' +
+                '<div class="queue-item-sub">Qtd: ' + escapeHtml(it.boxQty || '--') + ' • Venc: ' + escapeHtml(it.expiry || '--') + ' • ' + it.temp + '°C</div>' +
+              '</div>' +
+              '<div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">' +
+                '<span class="pill">' + it.copies + 'x</span>' +
+                '<button type="button" class="btn btn-danger-ghost" data-remove-queue="' + j + '">Remover</button>' +
+              '</div>' +
+            '</div>';
+        }
+        listEl.innerHTML = html;
+
+        var remBtns = listEl.querySelectorAll('[data-remove-queue]');
+        for (var r = 0; r < remBtns.length; r++) {
+          remBtns[r].addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-remove-queue'), 10);
+            state.queue.splice(idx, 1);
+            renderQueue();
+          });
+        }
+      }
+
+      /* =================================================================== */
+      /* BUSCA E CRUD DE CAIXAS                                              */
+      /* =================================================================== */
+      function renderBoxDropdown(query) {
+        var dd = byId('box-search-dropdown');
+        var q = String(query || '').trim().toLowerCase();
+        var matches = [];
+
+        for (var i = 0; i < state.boxes.length; i++) {
+          if (state.boxes[i].name.toLowerCase().indexOf(q) !== -1) {
+            matches.push(state.boxes[i]);
+          }
+        }
+
+        if (matches.length === 0) {
+          dd.innerHTML = '<div style="padding:12px; font-size:12px; color:#64748b; text-align:center;">Nenhuma caixa encontrada.</div>';
+        } else {
+          var html = '';
+          for (var j = 0; j < matches.length; j++) {
+            var b = matches[j];
+            html +=
+              '<button type="button" class="search-item" data-pick-box="' + escapeHtml(b.id) + '">' +
+                '<div>' +
+                  '<div class="search-item-title">' + escapeHtml(b.name) + '</div>' +
+                  '<div class="search-item-meta">Validade: ' + b.validityDays + 'd • ' + b.temp + '°C' + (b.funcTest ? ' • Teste função' : '') + '</div>' +
+                '</div>' +
+                '<span class="pill">Qtd: ' + b.qty + '</span>' +
+              '</button>';
+          }
+          dd.innerHTML = html;
+
+          var pickBtns = dd.querySelectorAll('[data-pick-box]');
+          for (var p = 0; p < pickBtns.length; p++) {
+            pickBtns[p].addEventListener('click', function () {
+              var id = this.getAttribute('data-pick-box');
+              for (var k = 0; k < state.boxes.length; k++) {
+                if (state.boxes[k].id === id) {
+                  applyBoxToForm(state.boxes[k]);
+                  break;
+                }
+              }
+              dd.classList.remove('open');
+            });
+          }
+        }
+        dd.classList.add('open');
+      }
+
+      function applyBoxToForm(box) {
+        byId('box-search-input').value = box.name;
+        byId('btn-clear-search').style.display = 'inline-flex';
+        byId('input-material').value = box.name;
+        byId('input-box-qty').value = String(box.qty);
+        state.currentValidityDays = box.validityDays;
+
+        var currentDate = byId('input-date').value;
+        var baseDate = parseBRDate(currentDate) ? currentDate : getTodayBR();
+        byId('input-date').value = baseDate;
+        byId('input-expiry').value = addDaysToBR(baseDate, box.validityDays);
+
+        var radio = document.querySelector('input[name="temp"][value="' + box.temp + '"]');
+        if (radio) radio.checked = true;
+
+        byId('check-func-test').checked = Boolean(box.funcTest);
+        updatePreview();
+        showToast('Caixa "' + box.name + '" selecionada.');
+      }
+
+      function renderBoxesTable() {
+        var tbody = byId('boxes-table-body');
+        var filter = String(byId('filter-boxes-input').value || '').trim().toLowerCase();
+        byId('badge-boxes-count').textContent = state.boxes.length;
+
+        var filtered = [];
+        for (var i = 0; i < state.boxes.length; i++) {
+          if (state.boxes[i].name.toLowerCase().indexOf(filter) !== -1) {
+            filtered.push(state.boxes[i]);
+          }
+        }
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="text-center" style="padding:24px; color:#64748b;">Nenhuma caixa encontrada.</td></tr>';
+          return;
+        }
+
+        var html = '';
+        for (var j = 0; j < filtered.length; j++) {
+          var b = filtered[j];
+          html +=
+            '<tr>' +
+              '<td style="font-weight:600;">' + escapeHtml(b.name) + '</td>' +
+              '<td class="text-center"><span class="pill">' + b.qty + '</span></td>' +
+              '<td class="text-center">' + b.validityDays + ' dias</td>' +
+              '<td class="text-center">' + b.temp + '°C</td>' +
+              '<td class="text-center">' + (b.funcTest ? '(X)' : '( )') + '</td>' +
+              '<td class="text-right" style="white-space:nowrap;">' +
+                '<button type="button" class="btn btn-ghost" data-edit-box="' + escapeHtml(b.id) + '">Editar</button>' +
+                '<button type="button" class="btn btn-danger-ghost" data-del-box="' + escapeHtml(b.id) + '">Excluir</button>' +
+              '</td>' +
+            '</tr>';
+        }
+        tbody.innerHTML = html;
+
+        var editBtns = tbody.querySelectorAll('[data-edit-box]');
+        for (var e = 0; e < editBtns.length; e++) {
+          editBtns[e].addEventListener('click', function () {
+            openBoxModal(this.getAttribute('data-edit-box'));
+          });
+        }
+
+        var delBtns = tbody.querySelectorAll('[data-del-box]');
+        for (var d = 0; d < delBtns.length; d++) {
+          delBtns[d].addEventListener('click', function () {
+            var id = this.getAttribute('data-del-box');
+            var target = null;
+            for (var k = 0; k < state.boxes.length; k++) {
+              if (state.boxes[k].id === id) { target = state.boxes[k]; break; }
+            }
+            if (!target) return;
+            openConfirm('Excluir Caixa', 'Deseja remover "' + target.name + '" do cadastro?', function () {
+              state.boxes = state.boxes.filter(function (x) { return x.id !== id; });
+              saveBoxes();
+              renderBoxesTable();
+              showToast('Caixa removida.');
+            });
+          });
+        }
+      }
+
+      /* =================================================================== */
+      /* COLABORADORES, CONFIGURAÇÕES E BACKUP                               */
+      /* =================================================================== */
+      function renderStaff() {
+        var select = byId('select-staff');
+        var list = byId('staff-list');
+        var current = byId('input-staff').value;
+
+        var opts = '<option value="">-- Selecione --</option>';
+        for (var i = 0; i < state.staff.length; i++) {
+          opts += '<option value="' + escapeHtml(state.staff[i]) + '">' + escapeHtml(state.staff[i]) + '</option>';
+        }
+        select.innerHTML = opts;
+        if (state.staff.indexOf(current) !== -1) select.value = current;
+
+        if (state.staff.length === 0) {
+          list.innerHTML = '<li style="padding:12px; text-align:center; font-size:12px; color:#64748b;">Nenhum colaborador cadastrado.</li>';
+          return;
+        }
+
+        var html = '';
+        for (var j = 0; j < state.staff.length; j++) {
+          html +=
+            '<li class="staff-item">' +
+              '<span>' + escapeHtml(state.staff[j]) + '</span>' +
+              '<button type="button" class="btn btn-danger-ghost" data-del-staff="' + j + '">Remover</button>' +
+            '</li>';
+        }
+        list.innerHTML = html;
+
+        var delBtns = list.querySelectorAll('[data-del-staff]');
+        for (var d = 0; d < delBtns.length; d++) {
+          delBtns[d].addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-del-staff'), 10);
+            state.staff.splice(idx, 1);
+            saveStaff();
+            renderStaff();
+            showToast('Colaborador removido.');
+          });
+        }
+      }
+
+      function syncSettingsInputs() {
+        byId('cfg-width').value = state.settings.widthMm;
+        byId('cfg-height').value = state.settings.heightMm;
+      }
+
+      function applySize(w, h) {
+        state.settings.widthMm = clamp(w, 20, 108, 100);
+        state.settings.heightMm = clamp(h, 20, 100, 50);
+        saveSettings();
+        syncSettingsInputs();
+        updatePreview();
+      }
+
+      function exportBackup() {
+        var payload = {
+          app: 'CME Etiquetas - Elgin L42 Pro',
+          exportedAt: new Date().toISOString(),
+          boxes: state.boxes,
+          staff: state.staff,
+          settings: state.settings
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'backup-cme-etiquetas.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup exportado!');
+      }
+
+      function importBackup(file) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            var parsed = JSON.parse(e.target.result);
+            if (!Array.isArray(parsed.boxes) || !Array.isArray(parsed.staff)) {
+              throw new Error('Formato inválido');
+            }
+            state.boxes = parsed.boxes;
+            state.staff = parsed.staff;
+            if (parsed.settings) {
+              state.settings.widthMm = clamp(parsed.settings.widthMm, 20, 108, 100);
+              state.settings.heightMm = clamp(parsed.settings.heightMm, 20, 100, 50);
+            }
+            saveBoxes();
+            saveStaff();
+            saveSettings();
+            renderBoxesTable();
+            renderStaff();
+            syncSettingsInputs();
+            updatePreview();
+            showToast('Backup importado com sucesso!');
+          } catch (err) {
+            showToast('Arquivo de backup inválido.', true);
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* =================================================================== */
+      /* EVENTOS E INICIALIZAÇÃO                                             */
+      /* =================================================================== */
+      function bindEvents() {
+        // Navegação por abas
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].addEventListener('click', function () {
+            var target = this.getAttribute('data-tab');
+            var panels = document.querySelectorAll('.tab-panel');
+            for (var p = 0; p < panels.length; p++) panels[p].classList.remove('active');
+            for (var b = 0; b < tabBtns.length; b++) tabBtns[b].classList.remove('active');
+            this.classList.add('active');
+            byId('tab-' + target).classList.add('active');
+          });
+        }
+
+        // Busca de caixa
+        var searchInput = byId('box-search-input');
+        var clearSearch = byId('btn-clear-search');
+        var dropdown = byId('box-search-dropdown');
+
+        searchInput.addEventListener('focus', function () {
+          renderBoxDropdown(searchInput.value);
+        });
+        searchInput.addEventListener('input', function () {
+          clearSearch.style.display = searchInput.value ? 'inline-flex' : 'none';
+          renderBoxDropdown(searchInput.value);
+        });
+        clearSearch.addEventListener('click', function () {
+          searchInput.value = '';
+          clearSearch.style.display = 'none';
+          dropdown.classList.remove('open');
+        });
+        document.addEventListener('click', function (e) {
+          if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+            dropdown.classList.remove('open');
+          }
+        });
+
+        // Máscara segura DD/MM/AAAA
+        byId('input-date').addEventListener('input', function () {
+          this.value = maskDateBR(this.value);
+          if (parseBRDate(this.value)) {
+            byId('input-expiry').value = addDaysToBR(this.value, state.currentValidityDays);
+          }
+          updatePreview();
+        });
+
+        byId('input-expiry').addEventListener('input', function () {
+          this.value = maskDateBR(this.value);
+          updatePreview();
+        });
+
+        // Botão Hoje
+        byId('btn-date-today').addEventListener('click', function () {
+          var today = getTodayBR();
+          byId('input-date').value = today;
+          byId('input-expiry').value = addDaysToBR(today, state.currentValidityDays);
+          updatePreview();
+        });
+
+        // Botões de validade rápida
+        var valBtns = document.querySelectorAll('.validity-btn');
+        for (var v = 0; v < valBtns.length; v++) {
+          valBtns[v].addEventListener('click', function () {
+            var days = parseInt(this.getAttribute('data-days'), 10);
+            state.currentValidityDays = days;
+            var cur = byId('input-date').value;
+            var base = parseBRDate(cur) ? cur : getTodayBR();
+            byId('input-date').value = base;
+            byId('input-expiry').value = addDaysToBR(base, days);
+            updatePreview();
+          });
+        }
+
+        // Atualização em tempo real do preview
+        var liveIds = ['input-material', 'input-box-qty', 'input-lot', 'input-autoclave', 'input-staff', 'input-copies', 'check-func-test'];
+        for (var l = 0; l < liveIds.length; l++) {
+          var el = byId(liveIds[l]);
+          el.addEventListener('input', updatePreview);
+          el.addEventListener('change', updatePreview);
+        }
+
+        var radios = document.querySelectorAll('input[name="temp"]');
+        for (var r = 0; r < radios.length; r++) {
+          radios[r].addEventListener('change', updatePreview);
+        }
+
+        // Stepper de cópias
+        byId('btn-copies-minus').addEventListener('click', function () {
+          byId('input-copies').value = clamp(parseInt(byId('input-copies').value, 10) - 1, 1, 200, 1);
+          updatePreview();
+        });
+        byId('btn-copies-plus').addEventListener('click', function () {
+          byId('input-copies').value = clamp(parseInt(byId('input-copies').value, 10) + 1, 1, 200, 1);
+          updatePreview();
+        });
+
+        // Colaborador + memória
+        byId('select-staff').addEventListener('change', function () {
+          if (this.value) {
+            byId('input-staff').value = this.value;
+            safeSetStorage(KEYS.LAST_STAFF, this.value);
+            updatePreview();
+          }
+        });
+        byId('input-staff').addEventListener('input', function () {
+          safeSetStorage(KEYS.LAST_STAFF, this.value);
+          byId('select-staff').value = state.staff.indexOf(this.value) !== -1 ? this.value : '';
+        });
+
+        // Limpar formulário
+        byId('btn-reset-form').addEventListener('click', function () {
+          searchInput.value = '';
+          clearSearch.style.display = 'none';
+          byId('input-material').value = '';
+          byId('input-box-qty').value = '';
+          var today = getTodayBR();
+          state.currentValidityDays = 30;
+          byId('input-date').value = today;
+          byId('input-expiry').value = addDaysToBR(today, 30);
+          byId('input-lot').value = '';
+          byId('input-autoclave').value = '';
+          document.querySelector('input[name="temp"][value="134"]').checked = true;
+          byId('check-func-test').checked = false;
+          byId('input-copies').value = 1;
+          updatePreview();
+        });
+
+        // Imprimir agora e Fila
+        byId('btn-print-now').addEventListener('click', function () {
+          var data = getFormData();
+          if (!data.material.trim()) {
+            showToast('Informe o Material antes de imprimir.', true);
+            byId('input-material').focus();
+            return;
+          }
+          executePrint([data]);
+        });
+
+        byId('btn-add-queue').addEventListener('click', function () {
+          var data = getFormData();
+          if (!data.material.trim()) {
+            showToast('Informe o Material para adicionar à fila.', true);
+            byId('input-material').focus();
+            return;
+          }
+          state.queue.push(data);
+          renderQueue();
+          showToast('"' + data.material + '" adicionado à fila.');
+        });
+
+        byId('btn-print-queue').addEventListener('click', function () {
+          executePrint(state.queue);
+        });
+
+        byId('btn-clear-queue').addEventListener('click', function () {
+          openConfirm('Limpar Fila', 'Remover todos os itens da fila de impressão?', function () {
+            state.queue = [];
+            renderQueue();
+            showToast('Fila limpa.');
+          });
+        });
+
+        // Botões rápidos de tamanho
+        var sizeBtns = document.querySelectorAll('.quick-size-btn, .cfg-size-btn');
+        for (var s = 0; s < sizeBtns.length; s++) {
+          sizeBtns[s].addEventListener('click', function () {
+            applySize(this.getAttribute('data-w'), this.getAttribute('data-h'));
+            showToast('Tamanho ajustado para ' + state.settings.widthMm + '×' + state.settings.heightMm + ' mm.');
+          });
+        }
+
+        // Inputs manuais de tamanho
+        byId('cfg-width').addEventListener('change', function () {
+          applySize(this.value, state.settings.heightMm);
+        });
+        byId('cfg-height').addEventListener('change', function () {
+          applySize(state.settings.widthMm, this.value);
+        });
+
+        // CRUD Caixas
+        byId('btn-new-box').addEventListener('click', function () {
+          openBoxModal(null);
+        });
+        byId('filter-boxes-input').addEventListener('input', renderBoxesTable);
+
+        byId('form-box').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var editId = byId('box-edit-id').value;
+          var name = byId('box-name').value.trim();
+          if (!name) return;
+
+          var payload = {
+            id: editId || ('box-' + Date.now()),
+            name: name,
+            qty: clamp(byId('box-qty').value, 1, 999, 1),
+            validityDays: clamp(byId('box-days').value, 1, 3650, 30),
+            temp: byId('box-temp').value,
+            funcTest: byId('box-func-test').checked
+          };
+
+          if (editId) {
+            for (var i = 0; i < state.boxes.length; i++) {
+              if (state.boxes[i].id === editId) {
+                state.boxes[i] = payload;
+                break;
+              }
+            }
+            showToast('Caixa atualizada!');
+          } else {
+            state.boxes.push(payload);
+            showToast('Caixa cadastrada!');
+          }
+
+          saveBoxes();
+          renderBoxesTable();
+          closeModals();
+        });
+
+        // Colaboradores
+        byId('form-add-staff').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var inp = byId('input-new-staff');
+          var name = inp.value.trim();
+          if (!name) return;
+          if (state.staff.indexOf(name) !== -1) {
+            showToast('Colaborador já cadastrado.', true);
+            return;
+          }
+          state.staff.push(name);
+          saveStaff();
+          renderStaff();
+          inp.value = '';
+          showToast('Colaborador adicionado!');
+        });
+
+        // Backup
+        byId('btn-export-json').addEventListener('click', exportBackup);
+        byId('input-import-json').addEventListener('change', function () {
+          if (this.files && this.files[0]) {
+            importBackup(this.files[0]);
+            this.value = '';
+          }
+        });
+
+        // Modais
+        var closeBtns = document.querySelectorAll('.modal-close');
+        for (var c = 0; c < closeBtns.length; c++) {
+          closeBtns[c].addEventListener('click', closeModals);
+        }
+        byId('confirm-cancel').addEventListener('click', closeModals);
+        byId('confirm-ok').addEventListener('click', function () {
+          if (typeof state.confirmCallback === 'function') state.confirmCallback();
+          closeModals();
+        });
+        byId('modal-backdrop').addEventListener('click', function (e) {
+          if (e.target === byId('modal-backdrop')) closeModals();
+        });
+      }
+
+      function init() {
+        loadState();
+
+        var today = getTodayBR();
+        byId('input-date').value = today;
+        byId('input-expiry').value = addDaysToBR(today, 30);
+
+        var lastStaff = safeGetStorage(KEYS.LAST_STAFF) || (state.staff[0] || '');
+        byId('input-staff').value = lastStaff;
+
+        renderBoxesTable();
+        renderStaff();
+        syncSettingsInputs();
+        renderQueue();
+        updatePreview();
+        bindEvents();
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
